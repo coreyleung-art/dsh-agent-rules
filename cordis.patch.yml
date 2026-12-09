@@ -1,0 +1,10 @@
+# agent-rules bundle patch.
+#
+# Inserts the Host half: the global `agent_rules` tool, the global system-prompt
+# rule index, and the same-origin HTTP API the Settings page talks to.
+# The Client half is declared by package.json's `dsh.client` section and loaded
+# by the Web plugin table.
+- insert:
+    - id: agent-rules
+      name: 'dsh-agent-rules'
+      config: {}

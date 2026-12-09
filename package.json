@@ -1,0 +1,62 @@
+{
+  "name": "dsh-agent-rules",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "统一智能体规则库：用户在设置页维护规则，所有智能体在系统提示中获得规则索引，并可通过 agent_rules 工具查询规则全文。",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "lib",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node tests/host.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  },
+  "license": "MIT",
+  "author": {
+    "name": "coreyleung"
+  },
+  "keywords": [
+    "dsh",
+    "agent",
+    "rules",
+    "prompt"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coreyleung-art/dsh-agent-rules.git"
+  },
+  "homepage": "https://github.com/coreyleung-art/dsh-agent-rules#readme",
+  "bugs": {
+    "url": "https://github.com/coreyleung-art/dsh-agent-rules/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.5 <0.3.0",
+    "node": ">=20"
+  }
+}

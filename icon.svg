@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Agent rules">
+  <defs>
+    <linearGradient id="ar-icon-stroke" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38d6c2"/>
+      <stop offset="1" stop-color="#4f86ff"/>
+    </linearGradient>
+  </defs>
+  <path d="M12 2.6l7 2.6v5.6c0 4.6-2.9 8.4-7 10.2-4.1-1.8-7-5.6-7-10.2V5.2l7-2.6Z"
+        fill="none" stroke="url(#ar-icon-stroke)" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M8.7 11.3l1.9 1.9 3.3-3.5"
+        fill="none" stroke="url(#ar-icon-stroke)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8.4 15.3h4.7M8.4 17.9h2.9"
+        fill="none" stroke="url(#ar-icon-stroke)" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
+</svg>

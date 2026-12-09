@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Agent rules",
+    "description": "Maintain one shared rulebook for every agent: its index is injected into each agent system prompt, and agents can query the full text with the agent_rules tool."
+  }
+}
