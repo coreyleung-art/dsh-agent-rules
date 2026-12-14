@@ -1,5 +1,5 @@
 {
-  "source": "C:\\Users\\LENOVO\\Downloads\\AI工程规则总纲_泛化版.md",
+  "source": "C:\\Users\\YOUR_USERNAME\\Downloads\\AI工程规则总纲_泛化版.md",
   "sourceVersion": "2.1 (2026-10-10)",
   "adaptedFor": "dsh-agent-rules / DeepSeek Harness",
   "note": "只保留跨任务的通识规则；AI 工程评测/接口设计/SQL 取证等专项规则见 REPORT.md 的裁剪说明。",

@@ -1,9 +1,9 @@
 # dsh-agent-rules 验证记录（VERIFY.md）v2 — 复审后修复
 
 - 复审时间：2026-11-03 15:15–15:30（Asia/Shanghai），Windows
-- 工作区：`C:\Users\LENOVO\Documents\deepseek-harness\default-workspace`
+- 工作区：`C:\Users\YOUR_USERNAME\Documents\deepseek-harness\default-workspace`
 - GUI：`http://127.0.0.1:51053`；profile：`desktop`
-- Node：`C:\Users\LENOVO\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe` → `v24.21.0`
+- Node：`C:\Users\YOUR_USERNAME\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe` → `v24.21.0`
 - 约束：未写 live API、未调用 `/seed`、未 reload、未安装/卸载插件；只更新 `docs/REVIEW.md` 与本文
 
 ## 1. 复审命令与结果
@@ -12,9 +12,9 @@
 | --- | --- | --- | --- |
 | 1 | 7 个源 JS + 2 个测试 JS 逐个 `node --check` | static | **9/9 PASS**（client/index/lib×5/tests×2） |
 | 2 | `node agent-rules/tests/host.test.mjs` | static | **29 tests，29 pass，0 fail**，≈306 ms；新增用例：loadStats、seed-at-limit、charset、invalid JSON、delete/move 404、HTTP 非布尔 set-enabled、控制字符清理、数据目录重建、持久化失败不泄漏 |
-| 3 | `GET /agent-rules/api/state` | **live 只读** | 200；`rules:[]`、`count:{total:0,enabled:0}`、`dataFile=C:\Users\LENOVO\.dsh\profiles\desktop\agent-rules\rules.json`、`limits:{200,120,8000,40}` |
+| 3 | `GET /agent-rules/api/state` | **live 只读** | 200；`rules:[]`、`count:{total:0,enabled:0}`、`dataFile=C:\Users\YOUR_USERNAME\.dsh\profiles\desktop\agent-rules\rules.json`、`limits:{200,120,8000,40}` |
 | 4 | `GET /agent-rules/api/preview` | **live 只读** | 200；`{"text":"## 统一规则索引（所有智能体适用）\n\n当前没有启用中的规则。","chars":31}` |
-| 5 | `Test-Path C:\Users\LENOVO\.dsh\profiles\desktop\agent-rules` | live 文件系统 | True（目录存在）；`rules.json` = False（库为空，符合 Lead 清理说明） |
+| 5 | `Test-Path C:\Users\YOUR_USERNAME\.dsh\profiles\desktop\agent-rules` | live 文件系统 | True（目录存在）；`rules.json` = False（库为空，符合 Lead 清理说明） |
 | 6 | `netstat -ano \| 51053` | live 只读 | `TCP 127.0.0.1:51053 LISTENING` —— 仅 loopback，验证 README:98 的绑定说明 |
 | 7 | `cordis_inspect_query(host, Tool, listTools)` | **live host** | 工具表含 `agent_rules`：`action` enum、`id`、`query`、`category`、`includeDisabled`，`additionalProperties:false`（与 CONTRACT §4 一致） |
 | 8 | `cordis_inspect_query(client, Slots, listSubTree, {root:'settings.section'})` | live client | **超时**：`timed out after 10000ms`（累计 5 次，含 Theme.listTokens）→ occupant/视觉未独立确认 |

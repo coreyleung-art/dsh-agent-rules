@@ -1,6 +1,6 @@
 # 外部规则库改造与导入报告
 
-- 来源：[AI工程规则总纲_泛化版.md](C:\Users\LENOVO\Downloads\AI工程规则总纲_泛化版.md)（v2.1 / 2026-10-10）
+- 来源：[AI工程规则总纲_泛化版.md](C:\Users\YOUR_USERNAME\Downloads\AI工程规则总纲_泛化版.md)（v2.1 / 2026-10-10）
 - 目标：只保留**跨任务通用的通识规则**，改写成 DeepSeek Harness 智能体可执行的表述，批量导入「智能体规则」库。
 - 结果：**导入 13 条新规则**（与既有 7 条不重复），规则库合计 **20 条启用规则**；系统提示索引已实时更新（预览 2002 字符）。
 - 可复现资产：[ai-engineering-general.rules.json](agent-rules/imports/ai-engineering-general.rules.json)、[import.mjs](agent-rules/imports/import.mjs)
@@ -49,7 +49,7 @@
 
 ```text
 created=13 skipped=0 total=20
-dataFile=C:\Users\LENOVO\.dsh\profiles\desktop\agent-rules\rules.json
+dataFile=C:\Users\YOUR_USERNAME\.dsh\profiles\desktop\agent-rules\rules.json
 ```
 
 - 13 条新规则全部启用，严重级别：必须 4 条、应该 9 条；分类：workflow 7、general 3、communication 2、security 2（分类为自由文本，可在设置页改）。
